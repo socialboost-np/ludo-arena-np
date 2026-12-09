@@ -9,478 +9,402 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <style>
 *{box-sizing:border-box}
-body{font-family:system-ui,sans-serif;background:#0b1020;color:#fff;margin:0;padding:12px}
-.box{max-width:820px;margin:10px auto;background:#131c36;padding:16px;border-radius:12px;border:1px solid #26355e}
-.auth{max-width:420px}
-input,select{width:100%;padding:10px;margin:5px 0 10px;border-radius:8px;border:1px solid #334155;background:#090e1a;color:#fff;font-size:14px}
-label{display:block;font-size:13px;color:#cbd5e1;font-weight:600;margin-top:4px}
-button{padding:10px 14px;border:0;border-radius:8px;background:#22c55e;color:#052e16;font-weight:700;cursor:pointer;margin:3px 4px 3px 0;font-size:14px}
-button.sec{background:#1e293b;color:#fff}
-button.warn{background:#f59e0b;color:#111}
-button.red{background:#ef4444;color:#fff}
-button.sm{padding:6px 10px;font-size:12px}
-.hide{display:none!important}
-.msg{background:#1e293b;padding:10px;border-radius:8px;margin-bottom:10px;border-left:4px solid #22c55e;font-size:14px}
-.row{background:#1a2648;padding:12px;border-radius:8px;margin-bottom:10px;border:1px solid rgba(255,255,255,0.08)}
-.lnk{display:inline-block;padding:6px 11px;border-radius:6px;color:#fff;text-decoration:none;font-size:13px;font-weight:700;margin:3px 4px 0 0}
+body{font-family:sans-serif;background:#0b1020;color:#fff;margin:0;padding:10px}
+.box{max-width:760px;margin:8px auto;background:#131c36;padding:14px;border-radius:10px;border:1px solid #26355e}
+.auth{max-width:400px}
+input{width:100%;padding:9px;margin:5px 0 9px;border-radius:7px;border:1px solid #334155;background:#090e1a;color:#fff}
+button{padding:9px 12px;border:0;border-radius:7px;background:#22c55e;color:#052e16;font-weight:700;cursor:pointer;margin:2px}
+.sec{background:#1e293b;color:#fff}.warn{background:#f59e0b;color:#111}.red{background:#ef4444;color:#fff}.sm{padding:6px 9px;font-size:12px}
+.hide{display:none!important}.msg{background:#1e293b;padding:9px;border-radius:7px;margin-bottom:8px;border-left:4px solid #22c55e}
+.row{background:#1a2648;padding:10px;border-radius:8px;margin-bottom:8px}
+.lnk{display:inline-block;padding:5px 9px;border-radius:6px;color:#fff;text-decoration:none;font-size:12px;font-weight:700;margin:2px}
 .wa{background:#16a34a}.tg{background:#0284c7}
-img.pic{max-width:220px;max-height:220px;border-radius:8px;display:block;margin-top:8px;border:1px solid #334155}
-.code-tag{background:#090e1a;color:#38bdf8;padding:4px 8px;border-radius:6px;font-weight:700;display:inline-block;margin:4px 0}
+img.pic{max-width:200px;max-height:200px;border-radius:7px;display:block;margin-top:6px}
 </style>
 </head>
 <body>
 
 <div id="authBox" class="box auth">
-  <div style="margin-bottom:10px">
-    <button type="button" id="bLogin">Login</button>
-    <button type="button" id="bReg" class="sec">Register</button>
-  </div>
-  <h2 id="aTitle" style="margin:6px 0 12px">Login — Ludo Arena NP</h2>
+  <button type="button" id="bLogin">Login</button>
+  <button type="button" id="bReg" class="sec">Register</button>
+  <h2 id="aTitle">Login — Ludo Arena NP</h2>
   <div id="aMsg" class="msg hide"></div>
-  <label>Gmail</label>
-  <input type="email" id="aEmail" placeholder="example@gmail.com">
-  <label>Password (6+ characters)</label>
-  <input type="password" id="aPass" placeholder="Password">
-  <button type="button" id="aGo" style="width:100%;margin-top:4px">Login</button>
+  <input type="email" id="aEmail" placeholder="Gmail">
+  <input type="password" id="aPass" placeholder="Password (6+ chars)">
+  <button type="button" id="aGo" style="width:100%">Login</button>
 </div>
 
 <div id="appBox" class="box hide">
-  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
-    <div>
-      <h2 style="margin:0;color:#22c55e">Ludo Arena NP</h2>
-      <small id="uMail" style="color:#94a3b8"></small>
-    </div>
-    <div>
-      <b>Coins: <span id="uCoins" style="color:#fbbf24">0</span></b>
-      <button type="button" id="bOut" class="sec sm" style="margin-left:8px">Logout</button>
-    </div>
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px">
+    <div><h2 style="margin:0;color:#22c55e">Ludo Arena NP</h2><small id="uMail"></small></div>
+    <div><b>Coins: <span id="uCoins" style="color:#fbbf24">0</span></b> <button type="button" id="bOut" class="sec sm">Logout</button></div>
   </div>
 
-  <div class="row" style="margin-top:10px">
+  <div class="row" style="margin-top:8px">
     <div id="noticeTxt">Ludo Arena NP मा स्वागत छ!</div>
-    <div id="linkBar" style="margin-top:6px"></div>
+    <div id="linkBar"></div>
   </div>
 
-  <div style="margin-bottom:10px">
-    <button type="button" id="tLobby">1v1 लुडो (Room & Proof)</button>
-    <button type="button" id="tDeposit" class="sec">Deposit (QR + Screenshot)</button>
+  <div style="margin-bottom:8px">
+    <button type="button" id="tLobby">1v1 लुडो</button>
+    <button type="button" id="tDeposit" class="sec">Deposit</button>
     <button type="button" id="tWithdraw" class="sec">Withdraw</button>
     <button type="button" id="tAdmin" class="warn hide">Admin (#admin2060)</button>
   </div>
-
   <div id="mMsg" class="msg hide"></div>
 
-  <!-- 1V1 LUDO LOBBY -->
   <div id="vLobby">
-    <h3>1v1 लुडो म्याच बनाउनुहोस् (Room Code स्वतः बन्छ)</h3>
-    <button type="button" id="cLow">Low (30 → 50 Coins)</button>
-    <button type="button" id="cMed">Medium (50 → 80 Coins)</button>
-    <button type="button" id="cHigh">High (100 → 170 Coins)</button>
-
-    <h4>खुल्ला म्याचहरू (Join Match)</h4>
-    <div id="openM"></div>
-
-    <h4>मेरा म्याचहरू, Room Code & Submit Proof</h4>
-    <div id="myM"></div>
+    <h3>1v1 म्याच बनाउनुहोस्</h3>
+    <button type="button" id="cLow">Low (30 - 50)</button>
+    <button type="button" id="cMed">Medium (50 - 80)</button>
+    <button type="button" id="cHigh">High (100 - 170)</button>
+    <h4>Open Matches</h4><div id="openM"></div>
+    <h4>My Matches & Proof</h4><div id="myM"></div>
   </div>
 
-  <!-- DEPOSIT TAB -->
   <div id="vDeposit" class="hide">
-    <h3>Deposit (QR मा रकम पठाएर Screenshot पठाउनुहोस्)</h3>
+    <h3>Deposit (QR + Screenshot)</h3>
     <div class="row" style="text-align:center">
-      <b>Payment QR</b>
-      <div id="qrTxt" style="margin-top:4px;color:#cbd5e1">QR मा रकम पठाएपछि तल Screenshot अपलोड गर्नुहोस्।</div>
-      <img id="qrImg" class="pic hide" style="margin:8px auto 0" alt="Payment QR">
+      <div id="qrTxt">QR मा रकम पठाएर Screenshot पठाउनुहोस्।</div>
+      <img id="qrImg" class="pic hide" style="margin:6px auto 0" alt="QR">
     </div>
-    <label>Deposit Coin Amount</label>
-    <input type="number" id="depAmt" placeholder="जस्तै: 100">
-    <label>Payment Note / Name / Transaction ID</label>
-    <input type="text" id="depNote" placeholder="आफ्नो नाम वा रिमार्क लेख्नुहोस्">
-    <label>Payment Screenshot (तस्बिर छान्नुहोस्)</label>
+    <input type="number" id="depAmt" placeholder="Deposit Coins">
+    <input type="text" id="depNote" placeholder="Name / Remark">
     <input type="file" id="depFile" accept="image/*">
-    <button type="button" id="bSendDep">Deposit Request पठाउनुहोस्</button>
-
-    <h4>मेरा Deposit अनुरोधहरू</h4>
-    <div id="myDepList"></div>
+    <button type="button" id="bSendDep">Send Deposit</button>
+    <h4>My Deposits</h4><div id="myDepList"></div>
   </div>
 
-  <!-- WITHDRAW TAB -->
   <div id="vWithdraw" class="hide">
-    <h3>Withdraw Coins</h3>
-    <label>Withdraw Coin Amount</label>
-    <input type="number" id="wdAmt" placeholder="जस्तै: 100">
-    <label>Wallet / Account Details (eSewa / Khalti / Bank / Note)</label>
-    <input type="text" id="wdNote" placeholder="आफ्नो खाता वा मोबाइल विवरण लेख्नुहोस्">
-    <button type="button" id="bSendWd">Withdraw Request पठाउनुहोस्</button>
-
-    <h4>मेरा Withdraw अनुरोधहरू</h4>
-    <div id="myWdList"></div>
+    <h3>Withdraw</h3>
+    <input type="number" id="wdAmt" placeholder="Withdraw Coins">
+    <input type="text" id="wdNote" placeholder="eSewa / Khalti / Bank / Details">
+    <button type="button" id="bSendWd">Send Withdraw</button>
+    <h4>My Withdraws</h4><div id="myWdList"></div>
   </div>
 
-  <!-- HIDDEN ADMIN (#admin2060) -->
   <div id="vAdmin" class="hide">
     <div id="pinBox">
       <h3>Admin PIN (#admin2060)</h3>
-      <input type="password" id="pinIn" placeholder="PIN (2060) राख्नुहोस्">
+      <input type="password" id="pinIn" placeholder="PIN (2060)">
       <button type="button" id="bPin">Unlock</button>
     </div>
-
     <div id="admBox" class="hide">
-      <h3>नयाँ खाता बोनस, QR, Notice & Links सेटिङ</h3>
-      <label>नयाँ Register गर्नेलाई दिने Bonus Coins (हटाउन 0 राख्नुहोस्)</label>
-      <input type="number" id="cWelcome" placeholder="0" value="0">
-
-      <label>Top Notice</label>
-      <input type="text" id="cNotice" placeholder="Notice Text">
-
-      <label>QR / Payment विवरण</label>
-      <input type="text" id="cQrTxt" placeholder="QR / Payment Note">
-
-      <label>QR फोटो अपलोड गर्नुहोस्</label>
+      <h3>Bonus, QR, Notice & Links</h3>
+      <input type="number" id="cWelcome" placeholder="Welcome Bonus (0 = none)" value="0">
+      <input type="text" id="cNotice" placeholder="Notice">
+      <input type="text" id="cQrTxt" placeholder="QR Note">
       <input type="file" id="cQrFile" accept="image/*">
-      <button type="button" id="bClrQr" class="red sm">QR फोटो हटाउनुहोस्</button>
-
-      <label>WhatsApp Group Link (हटाउन खाली छोड्नुहोस्)</label>
-      <input type="text" id="cWag" placeholder="https://chat.whatsapp.com/...">
-
-      <label>Telegram Group Link (हटाउन खाली छोड्नुहोस्)</label>
-      <input type="text" id="cTgg" placeholder="https://t.me/...">
-
-      <label>WhatsApp Support Link (हटाउन खाली छोड्नुहोस्)</label>
-      <input type="text" id="cWas" placeholder="https://wa.me/977...">
-
-      <label>Telegram Support Link (हटाउन खाली छोड्नुहोस्)</label>
-      <input type="text" id="cTgs" placeholder="https://t.me/...">
-
-      <button type="button" id="bSaveCfg">सेटिङ सेभ गर्नुहोस्</button>
-
-      <hr style="border-color:#26355e;margin:16px 0">
-
-      <h3>Direct Coin Adjust (User को Coin थप्न वा घटाउन)</h3>
-      <input type="text" id="adjU" placeholder="User Email वा UID">
-      <input type="number" id="adjD" placeholder="Coin (+50 वा -20)">
-      <button type="button" id="bAdj">Coin अपडेट गर्नुहोस्</button>
-
-      <hr style="border-color:#26355e;margin:16px 0">
-
-      <h3>Pending Deposit & Withdraw Requests</h3>
-      <div id="admReq"></div>
-
-      <h3>All 1v1 Matches & Proofs</h3>
-      <div id="admM"></div>
+      <button type="button" id="bClrQr" class="red sm">Remove QR</button>
+      <input type="text" id="cWag" placeholder="WhatsApp Group Link">
+      <input type="text" id="cTgg" placeholder="Telegram Group Link">
+      <input type="text" id="cWas" placeholder="WhatsApp Support Link">
+      <input type="text" id="cTgs" placeholder="Telegram Support Link">
+      <button type="button" id="bSaveCfg">Save Settings</button>
+      <h3>Pending Requests</h3><div id="admReq"></div>
+      <h3>All Matches</h3><div id="admM"></div>
     </div>
   </div>
 </div>
 
 <script>
-var firebaseConfig = {
-  apiKey: "AIzaSyDoOuhT0eO7p3_EXbpn99kUUYQc_DRenYQ",
-  authDomain: "ludo-arena-np.firebaseapp.com",
-  projectId: "ludo-arena-np",
-  storageBucket: "ludo-arena-np.firebasestorage.app",
-  messagingSenderId: "591561746578",
-  appId: "1:591561746578:web:849856f7232c2405ac1e4b",
-  measurementId: "G-0KLTQKKXH8"
+var firebaseConfig={
+  apiKey:"AIzaSyDoOuhT0eO7p3_EXbpn99kUUYQc_DRenYQ",
+  authDomain:"ludo-arena-np.firebaseapp.com",
+  projectId:"ludo-arena-np",
+  storageBucket:"ludo-arena-np.firebasestorage.app",
+  messagingSenderId:"591561746578",
+  appId:"1:591561746578:web:849856f7232c2405ac1e4b",
+  measurementId:"G-0KLTQKKXH8"
 };
 
-var auth = null, db = null;
-var isReg = false, isAdm = false, me = null, coins = 0, qrCur = "", welcomeBonus = 0;
+var auth=null,db=null,isReg=false,isAdm=false,me=null,coins=0,qrCur="",welcomeBonus=0;
 
-function showA(t) {
-  var e = document.getElementById("aMsg");
-  e.textContent = t || "";
-  e.className = t ? "msg" : "msg hide";
-}
+function showA(t){var e=document.getElementById("aMsg");e.textContent=t||"";e.className=t?"msg":"msg hide"}
+function showM(t){var e=document.getElementById("mMsg");e.textContent=t||"";e.className=t?"msg":"msg hide"}
 
-function showM(t) {
-  var e = document.getElementById("mMsg");
-  e.textContent = t || "";
-  e.className = t ? "msg" : "msg hide";
-}
-
-function el(tag, props, children) {
-  var node = document.createElement(tag);
-  if (props) {
-    for (var k in props) {
-      if (k === "text") node.textContent = props[k];
-      else if (k === "className") node.className = props[k];
-      else if (k === "onClick") node.addEventListener("click", props[k]);
-      else node.setAttribute(k, props[k]);
-    }
-  }
-  if (children) {
-    for (var i = 0; i < children.length; i++) {
-      if (children[i]) node.appendChild(children[i]);
-    }
-  }
-  return node;
-}
-
-function imgRead(file, wMax, cb) {
-  if (!file) return cb("");
-  var r = new FileReader();
-  r.onload = function(ev) {
-    var im = new Image();
-    im.onload = function() {
-      var w = im.width, h = im.height;
-      if (w > wMax) { h = Math.round(h * wMax / w); w = wMax; }
-      var c = document.createElement("canvas");
-      c.width = w; c.height = h;
-      c.getContext("2d").drawImage(im, 0, 0, w, h);
-      cb(c.toDataURL("image/jpeg", 0.72));
+function readPic(file,maxW,cb){
+  if(!file)return cb("");
+  var r=new FileReader();
+  r.onload=function(ev){
+    var im=new Image();
+    im.onload=function(){
+      var w=im.width,h=im.height;
+      if(w>maxW){h=Math.round(h*maxW/w);w=maxW}
+      var c=document.createElement("canvas");c.width=w;c.height=h;
+      c.getContext("2d").drawImage(im,0,0,w,h);
+      cb(c.toDataURL("image/jpeg",0.7));
     };
-    im.onerror = function() { cb(ev.target.result); };
-    im.src = ev.target.result;
+    im.onerror=function(){cb(ev.target.result)};
+    im.src=ev.target.result;
   };
   r.readAsDataURL(file);
 }
 
-function setAuthMode(reg) {
-  isReg = reg;
-  showA("");
-  document.getElementById("aTitle").textContent = reg ? "Register — Ludo Arena NP" : "Login — Ludo Arena NP";
-  document.getElementById("aGo").textContent = reg ? "Create Account" : "Login";
-  document.getElementById("bLogin").className = reg ? "sec" : "";
-  document.getElementById("bReg").className = reg ? "" : "sec";
+function setMode(reg){
+  isReg=reg;showA("");
+  document.getElementById("aTitle").textContent=reg?"Register — Ludo Arena NP":"Login — Ludo Arena NP";
+  document.getElementById("aGo").textContent=reg?"Create Account":"Login";
+  document.getElementById("bLogin").className=reg?"sec":"";
+  document.getElementById("bReg").className=reg?"":"sec";
 }
 
-function runAuth() {
-  if (!auth || !db) return showA("Firebase लोड भएन, इन्टरनेट जाँच गरी पेज रिफ्रेस गर्नुहोस्।");
-  var em = document.getElementById("aEmail").value.trim();
-  var pw = document.getElementById("aPass").value;
-  if (!em || pw.length < 6) return showA("सही Gmail र कम्तीमा ६ अक्षरको Password राख्नुहोस्।");
+function doAuth(){
+  if(!auth||!db)return showA("Firebase तयार छैन, पेज रिफ्रेस गर्नुहोस्।");
+  var em=document.getElementById("aEmail").value.trim(),pw=document.getElementById("aPass").value;
+  if(!em||pw.length<6)return showA("Gmail र 6+ अक्षरको Password राख्नुहोस्।");
   showA("प्रक्रिया हुँदैछ...");
-  var startCoins = isNaN(parseInt(welcomeBonus, 10)) ? 0 : parseInt(welcomeBonus, 10);
-  var p = isReg
-    ? auth.createUserWithEmailAndPassword(em, pw).then(function(c) {
-        return db.collection("users").doc(c.user.uid).set({ email: c.user.email, coins: startCoins }, { merge: true });
-      })
-    : auth.signInWithEmailAndPassword(em, pw);
-  p.then(function() { showA(""); }).catch(function(e) { showA(e.message); });
+  var b=parseInt(welcomeBonus,10)||0;
+  var p=isReg
+    ? auth.createUserWithEmailAndPassword(em,pw).then(function(c){return db.collection("users").doc(c.user.uid).set({email:c.user.email,coins:b},{merge:true})})
+    : auth.signInWithEmailAndPassword(em,pw);
+  p.then(function(){showA("")}).catch(function(e){showA(e.message)});
 }
 
-function switchTab(x) {
-  document.getElementById("vLobby").className = x === "l" ? "" : "hide";
-  document.getElementById("vDeposit").className = x === "d" ? "" : "hide";
-  document.getElementById("vWithdraw").className = x === "w" ? "" : "hide";
-  document.getElementById("vAdmin").className = x === "a" ? "" : "hide";
-  document.getElementById("tLobby").className = x === "l" ? "" : "sec";
-  document.getElementById("tDeposit").className = x === "d" ? "" : "sec";
-  document.getElementById("tWithdraw").className = x === "w" ? "" : "sec";
+function setTab(x){
+  document.getElementById("vLobby").className=x==="l"?"":"hide";
+  document.getElementById("vDeposit").className=x==="d"?"":"hide";
+  document.getElementById("vWithdraw").className=x==="w"?"":"hide";
+  document.getElementById("vAdmin").className=x==="a"?"":"hide";
+  document.getElementById("tLobby").className=x==="l"?"":"sec";
+  document.getElementById("tDeposit").className=x==="d"?"":"sec";
+  document.getElementById("tWithdraw").className=x==="w"?"":"sec";
 }
 
-function chkHash() {
-  if (location.hash === "#admin2060") {
-    document.getElementById("tAdmin").className = "warn";
-  }
-}
+function chkHash(){if(location.hash==="#admin2060")document.getElementById("tAdmin").className="warn"}
 
-function saveCfg(img) {
-  var wb = parseInt(document.getElementById("cWelcome").value, 10);
-  if (isNaN(wb) || wb < 0) wb = 0;
+function saveCfg(img){
+  var wb=parseInt(document.getElementById("cWelcome").value,10);
+  if(isNaN(wb)||wb<0)wb=0;
   return db.collection("config").doc("site").set({
-    welcomeCoins: wb,
-    notice: document.getElementById("cNotice").value.trim(),
-    qrTxt: document.getElementById("cQrTxt").value.trim(),
-    qrImg: img,
-    wag: document.getElementById("cWag").value.trim(),
-    tgg: document.getElementById("cTgg").value.trim(),
-    was: document.getElementById("cWas").value.trim(),
-    tgs: document.getElementById("cTgs").value.trim()
-  }, { merge: true });
+    welcomeCoins:wb,notice:document.getElementById("cNotice").value.trim(),
+    qrTxt:document.getElementById("cQrTxt").value.trim(),qrImg:img,
+    wag:document.getElementById("cWag").value.trim(),tgg:document.getElementById("cTgg").value.trim(),
+    was:document.getElementById("cWas").value.trim(),tgs:document.getElementById("cTgs").value.trim()
+  },{merge:true});
 }
 
-function createM(tier, entry, win) {
-  if (!me || !db) return;
-  if (coins < entry) return showM("Coins अपुग छ। Deposit गर्नुहोस्।");
-  var code = "LD" + Math.floor(100000 + Math.random() * 900000);
-  var ref = db.collection("users").doc(me.uid);
-  db.runTransaction(function(tx) {
-    return tx.get(ref).then(function(s) {
-      var c = (s.data() && s.data().coins) || 0;
-      if (c < entry) throw new Error("Coins अपुग छ।");
-      tx.update(ref, { coins: c - entry });
-      tx.set(db.collection("matches").doc(), {
-        tier: tier, entryCoins: entry, winCoins: win, roomCode: code,
-        status: "open", creatorUid: me.uid, creatorEmail: me.email,
-        opponentUid: null, winnerUid: null, proofNote: "", proofImg: ""
-      });
+function makeMatch(tier,entry,win){
+  if(!me)return;
+  if(coins<entry)return showM("Coins अपुग छ।");
+  var code="LD"+Math.floor(100000+Math.random()*900000),ref=db.collection("users").doc(me.uid);
+  db.runTransaction(function(tx){
+    return tx.get(ref).then(function(s){
+      var c=(s.data()&&s.data().coins)||0;
+      if(c<entry)throw new Error("Low coins");
+      tx.update(ref,{coins:c-entry});
+      tx.set(db.collection("matches").doc(),{tier:tier,entryCoins:entry,winCoins:win,roomCode:code,status:"open",creatorUid:me.uid,creatorEmail:me.email,opponentUid:null,winnerUid:null,proofNote:"",proofImg:""});
     });
-  }).then(function() { showM("Match बन्यो! Room Code: " + code); })
-    .catch(function(e) { showM(e.message); });
+  }).then(function(){showM("Match बन्यो! Room: "+code)}).catch(function(e){showM(e.message)});
 }
 
-function joinM(id, entry) {
-  var uR = db.collection("users").doc(me.uid);
-  var mR = db.collection("matches").doc(id);
-  db.runTransaction(function(tx) {
-    return Promise.all([tx.get(uR), tx.get(mR)]).then(function(a) {
-      var c = (a[0].data() && a[0].data().coins) || 0;
-      var m = a[1].data();
-      if (!m || m.status !== "open" || c < entry) throw new Error("जोइन गर्न सकिएन।");
-      tx.update(uR, { coins: c - entry });
-      tx.update(mR, { opponentUid: me.uid, status: "joined" });
+function joinMatch(id,entry){
+  var uR=db.collection("users").doc(me.uid),mR=db.collection("matches").doc(id);
+  db.runTransaction(function(tx){
+    return Promise.all([tx.get(uR),tx.get(mR)]).then(function(a){
+      var c=(a[0].data()&&a[0].data().coins)||0,m=a[1].data();
+      if(!m||m.status!=="open"||c<entry)throw new Error("Cannot join");
+      tx.update(uR,{coins:c-entry});tx.update(mR,{opponentUid:me.uid,status:"joined"});
     });
-  }).then(function() { showM("Match जोइन भयो! Room Code हेर्नुहोस्।"); })
-    .catch(function(e) { showM(e.message); });
+  }).then(function(){showM("Match जोइन भयो।")}).catch(function(e){showM(e.message)});
 }
 
-function actR(id, st) {
-  if (!isAdm) return;
-  var rR = db.collection("coinRequests").doc(id);
-  db.runTransaction(function(tx) {
-    return tx.get(rR).then(function(rs) {
-      var r = rs.data();
-      if (!r || r.status !== "pending") return;
-      var uR = db.collection("users").doc(r.uid);
-      return tx.get(uR).then(function(us) {
-        var c = (us.data() && us.data().coins) || 0;
-        if (st === "approved") {
-          if (r.type === "deposit") tx.update(uR, { coins: c + r.amount });
-          if (r.type === "withdraw" && c >= r.amount) tx.update(uR, { coins: c - r.amount });
+function actReq(id,st){
+  if(!isAdm)return;
+  var rR=db.collection("coinRequests").doc(id);
+  db.runTransaction(function(tx){
+    return tx.get(rR).then(function(rs){
+      var r=rs.data();if(!r||r.status!=="pending")return;
+      var uR=db.collection("users").doc(r.uid);
+      return tx.get(uR).then(function(us){
+        var c=(us.data()&&us.data().coins)||0;
+        if(st==="approved"){
+          if(r.type==="deposit")tx.update(uR,{coins:c+r.amount});
+          if(r.type==="withdraw"&&c>=r.amount)tx.update(uR,{coins:c-r.amount});
         }
-        tx.update(rR, { status: st });
+        tx.update(rR,{status:st});
       });
     });
-  }).then(function() { showM("Request " + st + " गरियो।"); });
+  });
 }
 
-function winM(id, wUid, win) {
-  if (!isAdm) return;
-  var mR = db.collection("matches").doc(id);
-  var wR = db.collection("users").doc(wUid);
-  db.runTransaction(function(tx) {
-    return Promise.all([tx.get(mR), tx.get(wR)]).then(function(a) {
-      var m = a[0].data();
-      var c = (a[1].data() && a[1].data().coins) || 0;
-      if (!m || m.status === "completed") return;
-      tx.update(wR, { coins: c + win });
-      tx.update(mR, { winnerUid: wUid, status: "completed" });
+function winMatch(id,wUid,win){
+  if(!isAdm)return;
+  var mR=db.collection("matches").doc(id),wR=db.collection("users").doc(wUid);
+  db.runTransaction(function(tx){
+    return Promise.all([tx.get(mR),tx.get(wR)]).then(function(a){
+      var m=a[0].data(),c=(a[1].data()&&a[1].data().coins)||0;
+      if(!m||m.status==="completed")return;
+      tx.update(wR,{coins:c+win});tx.update(mR,{winnerUid:wUid,status:"completed"});
     });
-  }).then(function() { showM("Winner घोषित गरियो!"); });
+  });
 }
 
-document.getElementById("bLogin").addEventListener("click", function() { setAuthMode(false); });
-document.getElementById("bReg").addEventListener("click", function() { setAuthMode(true); });
-document.getElementById("aGo").addEventListener("click", runAuth);
-document.getElementById("bOut").addEventListener("click", function() { isAdm = false; if (auth) auth.signOut(); });
-document.getElementById("tLobby").addEventListener("click", function() { switchTab("l"); });
-document.getElementById("tDeposit").addEventListener("click", function() { switchTab("d"); });
-document.getElementById("tWithdraw").addEventListener("click", function() { switchTab("w"); });
-document.getElementById("tAdmin").addEventListener("click", function() { switchTab("a"); });
-document.getElementById("cLow").addEventListener("click", function() { createM("Low", 30, 50); });
-document.getElementById("cMed").addEventListener("click", function() { createM("Medium", 50, 80); });
-document.getElementById("cHigh").addEventListener("click", function() { createM("High", 100, 170); });
-window.addEventListener("hashchange", chkHash);
+function addBtn(parent,label,cls,fn){
+  var b=document.createElement("button");
+  b.type="button";b.textContent=label;if(cls)b.className=cls;
+  b.addEventListener("click",fn);parent.appendChild(b);
+}
 
-document.getElementById("bPin").addEventListener("click", function() {
-  if (document.getElementById("pinIn").value.trim() === "2060") {
-    isAdm = true;
-    document.getElementById("pinBox").className = "hide";
-    document.getElementById("admBox").className = "";
-    showM("Admin unlocked.");
-  } else {
-    showM("Wrong PIN");
-  }
+function addImg(parent,src){
+  if(!src)return;
+  var im=document.createElement("img");im.className="pic";im.src=src;im.alt="img";parent.appendChild(im);
+}
+
+document.getElementById("bLogin").addEventListener("click",function(){setMode(false)});
+document.getElementById("bReg").addEventListener("click",function(){setMode(true)});
+document.getElementById("aGo").addEventListener("click",doAuth);
+document.getElementById("bOut").addEventListener("click",function(){isAdm=false;if(auth)auth.signOut()});
+document.getElementById("tLobby").addEventListener("click",function(){setTab("l")});
+document.getElementById("tDeposit").addEventListener("click",function(){setTab("d")});
+document.getElementById("tWithdraw").addEventListener("click",function(){setTab("w")});
+document.getElementById("tAdmin").addEventListener("click",function(){setTab("a")});
+document.getElementById("cLow").addEventListener("click",function(){makeMatch("Low",30,50)});
+document.getElementById("cMed").addEventListener("click",function(){makeMatch("Medium",50,80)});
+document.getElementById("cHigh").addEventListener("click",function(){makeMatch("High",100,170)});
+window.addEventListener("hashchange",chkHash);
+
+document.getElementById("bPin").addEventListener("click",function(){
+  if(document.getElementById("pinIn").value.trim()==="2060"){
+    isAdm=true;document.getElementById("pinBox").className="hide";document.getElementById("admBox").className="";showM("Admin unlocked.");
+  }else showM("Wrong PIN");
 });
 
-document.getElementById("bSaveCfg").addEventListener("click", function() {
-  if (!isAdm) return;
-  var f = document.getElementById("cQrFile").files[0];
-  if (f) {
-    imgRead(f, 600, function(d) {
-      saveCfg(d).then(function() {
-        document.getElementById("cQrFile").value = "";
-        showM("सेटिङ र QR सेभ भयो।");
-      });
-    });
-  } else {
-    saveCfg(qrCur).then(function() { showM("सेटिङ सेभ भयो।"); });
-  }
+document.getElementById("bSaveCfg").addEventListener("click",function(){
+  if(!isAdm)return;
+  var f=document.getElementById("cQrFile").files[0];
+  if(f)readPic(f,600,function(d){saveCfg(d).then(function(){document.getElementById("cQrFile").value="";showM("सेभ भयो।")})});
+  else saveCfg(qrCur).then(function(){showM("सेभ भयो।")});
 });
 
-document.getElementById("bClrQr").addEventListener("click", function() {
-  if (!isAdm) return;
-  qrCur = "";
-  saveCfg("").then(function() { showM("QR फोटो हटाइयो।"); });
+document.getElementById("bClrQr").addEventListener("click",function(){
+  if(!isAdm)return;
+  qrCur="";saveCfg("").then(function(){showM("QR हटाइयो।")});
 });
 
-document.getElementById("bAdj").addEventListener("click", function() {
-  if (!isAdm) return;
-  var u = document.getElementById("adjU").value.trim();
-  var d = parseInt(document.getElementById("adjD").value, 10);
-  if (!u || isNaN(d)) return showM("User र Coin delta लेख्नुहोस्।");
-  var q = u.indexOf("@") > -1
-    ? db.collection("users").where("email", "==", u).limit(1).get()
-    : db.collection("users").doc(u).get();
-  q.then(function(r) {
-    var ref = u.indexOf("@") > -1 ? (r.empty ? null : r.docs[0].ref) : (r.exists ? r.ref : null);
-    if (!ref) return showM("User भेटिएन।");
-    return db.runTransaction(function(tx) {
-      return tx.get(ref).then(function(s) {
-        tx.update(ref, { coins: Math.max(0, ((s.data() && s.data().coins) || 0) + d) });
-      });
-    }).then(function() {
-      document.getElementById("adjU").value = "";
-      document.getElementById("adjD").value = "";
-      showM("Coin अपडेट भयो।");
+document.getElementById("bSendDep").addEventListener("click",function(){
+  if(!me)return;
+  var a=parseInt(document.getElementById("depAmt").value,10),n=document.getElementById("depNote").value.trim(),f=document.getElementById("depFile").files[0];
+  if(!a||a<=0)return showM("सही Coins लेख्नुहोस्।");
+  readPic(f,700,function(d){
+    db.collection("coinRequests").add({uid:me.uid,email:me.email,type:"deposit",amount:a,note:n,screenshot:d,status:"pending"}).then(function(){
+      document.getElementById("depAmt").value="";document.getElementById("depNote").value="";document.getElementById("depFile").value="";
+      showM("Deposit पठाइयो।");
     });
   });
 });
 
-document.getElementById("bSendDep").addEventListener("click", function() {
-  if (!me) return;
-  var a = parseInt(document.getElementById("depAmt").value, 10);
-  var n = document.getElementById("depNote").value.trim();
-  var f = document.getElementById("depFile").files[0];
-  if (!a || a <= 0) return showM("सही Deposit Coin लेख्नुहोस्।");
-  imgRead(f, 700, function(d) {
-    db.collection("coinRequests").add({
-      uid: me.uid, email: me.email, type: "deposit",
-      amount: a, note: n, screenshot: d, status: "pending"
-    }).then(function() {
-      document.getElementById("depAmt").value = "";
-      document.getElementById("depNote").value = "";
-      document.getElementById("depFile").value = "";
-      showM("Deposit अनुरोध र Screenshot पठाइयो।");
-    });
+document.getElementById("bSendWd").addEventListener("click",function(){
+  if(!me)return;
+  var a=parseInt(document.getElementById("wdAmt").value,10),n=document.getElementById("wdNote").value.trim();
+  if(!a||a<=0)return showM("सही Coins लेख्नुहोस्।");
+  if(coins<a)return showM("Coins पुग्दैन।");
+  db.collection("coinRequests").add({uid:me.uid,email:me.email,type:"withdraw",amount:a,note:n,screenshot:"",status:"pending"}).then(function(){
+    document.getElementById("wdAmt").value="";document.getElementById("wdNote").value="";
+    showM("Withdraw पठाइयो।");
   });
 });
 
-document.getElementById("bSendWd").addEventListener("click", function() {
-  if (!me) return;
-  var a = parseInt(document.getElementById("wdAmt").value, 10);
-  var n = document.getElementById("wdNote").value.trim();
-  if (!a || a <= 0) return showM("सही Withdraw Coin लेख्नुहोस्।");
-  if (coins < a) return showM("Withdraw गर्न पर्याप्त Coins छैन।");
-  db.collection("coinRequests").add({
-    uid: me.uid, email: me.email, type: "withdraw",
-    amount: a, note: n, screenshot: "", status: "pending"
-  }).then(function() {
-    document.getElementById("wdAmt").value = "";
-    document.getElementById("wdNote").value = "";
-    showM("Withdraw अनुरोध पठाइयो।");
-  });
-});
-
-try {
+try{
   firebase.initializeApp(firebaseConfig);
-  auth = firebase.auth();
-  db = firebase.firestore();
+  auth=firebase.auth();db=firebase.firestore();
 
-  db.collection("config").doc("site").onSnapshot(function(d) {
-    if (!d.exists) return;
-    var c = d.data();
-    welcomeBonus = (typeof c.welcomeCoins === "number") ? c.welcomeCoins : 0;
-    document.getElementById("cWelcome").value = welcomeBonus;
-    document.getElementById("noticeTxt").textContent = c.notice || "Ludo Arena NP मा स्वागत छ!";
-    document.getElementById("cNotice").value = c.notice || "";
-    document.getElementById("qrTxt").textContent = c.qrTxt || "QR मा रकम पठाएपछि तल Screenshot अपलोड गर्नुहोस्।";
-    document.getElementById("cQrTxt").value = c.qrTxt || "";
-    document.getElementById("cWag").value = c.wag || "";
-    document.getElementById("cTgg").value = c.tgg || "";
-    document.getElementById("cWas").value = c.was || "";
-    document.getElementById("cTgs").value = c.tgs || "";
+  db.collection("config").doc("site").onSnapshot(function(d){
+    if(!d.exists)return;
+    var c=d.data();
+    welcomeBonus=(typeof c.welcomeCoins==="number")?c.welcomeCoins:0;
+    document.getElementById("cWelcome").value=welcomeBonus;
+    document.getElementById("noticeTxt").textContent=c.notice||"Ludo Arena NP मा स्वागत छ!";
+    document.getElementById("cNotice").value=c.notice||"";
+    document.getElementById("qrTxt").textContent=c.qrTxt||"QR मा रकम पठाएर Screenshot पठाउनुहोस्।";
+    document.getElementById("cQrTxt").value=c.qrTxt||"";
+    document.getElementById("cWag").value=c.wag||"";document.getElementById("cTgg").value=c.tgg||"";
+    document.getElementById("cWas").value=c.was||"";document.getElementById("cTgs").value=c.tgs||"";
 
-    var lb = document.getElementById("linkBar");
-    lb.innerHTM
+    var lb=document.getElementById("linkBar");lb.innerHTML="";
+    var arr=[[c.wag,"WA Group","lnk wa"],[c.tgg,"TG Group","lnk tg"],[c.was,"WA Support","lnk wa"],[c.tgs,"TG Support","lnk tg"]];
+    for(var i=0;i<arr.length;i++){
+      if(arr[i][0]){
+        var a=document.createElement("a");a.href=arr[i][0];a.target="_blank";a.className=arr[i][2];a.textContent=arr[i][1];lb.appendChild(a);
+      }
+    }
+    qrCur=c.qrImg||"";
+    var qi=document.getElementById("qrImg");
+    if(qrCur){qi.src=qrCur;qi.className="pic"}else{qi.src="";qi.className="pic hide"}
+  });
+
+  auth.onAuthStateChanged(function(u){
+    me=u;chkHash();
+    if(!u){document.getElementById("authBox").className="box auth";document.getElementById("appBox").className="box hide";return}
+    document.getElementById("authBox").className="box auth hide";document.getElementById("appBox").className="box";
+    document.getElementById("uMail").textContent=u.email;
+
+    var uR=db.collection("users").doc(u.uid);
+    uR.get().then(function(s){if(!s.exists)uR.set({email:u.email,coins:welcomeBonus})});
+    uR.onSnapshot(function(d){coins=(d.data()&&typeof d.data().coins==="number")?d.data().coins:0;document.getElementById("uCoins").textContent=coins});
+
+    db.collection("matches").onSnapshot(function(s){
+      var oB=document.getElementById("openM"),mB=document.getElementById("myM"),aB=document.getElementById("admM");
+      oB.innerHTML="";mB.innerHTML="";aB.innerHTML="";
+      s.forEach(function(doc){
+        var x=doc.data(),id=doc.id;
+        if(x.status==="open"&&x.creatorUid!==u.uid){
+          var r1=document.createElement("div");r1.className="row";
+          r1.textContent=x.tier+" ("+x.entryCoins+"-"+x.winCoins+") • "+x.creatorEmail+" ";
+          addBtn(r1,"Join","sm",function(){joinMatch(id,x.entryCoins)});
+          oB.appendChild(r1);
+        }
+        if(x.creatorUid===u.uid||x.opponentUid===u.uid){
+          var r2=document.createElement("div");r2.className="row";
+          r2.textContent=x.tier+" | Room: "+x.roomCode+" | "+x.status+(x.winnerUid?" | Winner: "+x.winnerUid:"");
+          if(x.status==="joined"||x.status==="submitted"){
+            var nI=document.createElement("input");nI.type="text";nI.placeholder="Result note";nI.value=x.proofNote||"";
+            var fI=document.createElement("input");fI.type="file";fI.accept="image/*";
+            r2.appendChild(nI);r2.appendChild(fI);
+            addBtn(r2,"Submit Proof","sm",function(){
+              var n=nI.value.trim(),f=fI.files[0];
+              if(!n&&!f)return showM("नोट वा Screenshot राख्नुहोस्।");
+              readPic(f,700,function(d){db.collection("matches").doc(id).update({proofNote:n,proofImg:d,status:"submitted"}).then(function(){showM("Proof पठाइयो।")})});
+            });
+          }
+          addImg(r2,x.proofImg);mB.appendChild(r2);
+        }
+        var r3=document.createElement("div");r3.className="row";
+        r3.textContent=x.tier+" ("+x.status+") Room: "+x.roomCode+" | Host: "+x.creatorEmail+" | Opp: "+(x.opponentUid||"-")+" | Note: "+(x.proofNote||"-")+(x.winnerUid?" | Winner: "+x.winnerUid:"");
+        addImg(r3,x.proofImg);
+        if(x.status!=="completed"){
+          addBtn(r3,"Win Host","warn sm",function(){winMatch(id,x.creatorUid,x.winCoins)});
+          if(x.opponentUid)addBtn(r3,"Win Opp","sm",function(){winMatch(id,x.opponentUid,x.winCoins)});
+        }
+        aB.appendChild(r3);
+      });
+    });
+
+    db.collection("coinRequests").onSnapshot(function(s){
+      var dB=document.getElementById("myDepList"),wB=document.getElementById("myWdList"),aB=document.getElementById("admReq");
+      dB.innerHTML="";wB.innerHTML="";aB.innerHTML="";
+      s.forEach(function(doc){
+        var x=doc.data(),id=doc.id;
+        if(x.uid===u.uid){
+          var it=document.createElement("div");it.className="row";
+          it.textContent=x.type.toUpperCase()+": "+x.amount+" ("+x.status+")"+(x.note?" - "+x.note:"");
+          addImg(it,x.screenshot);
+          if(x.type==="deposit")dB.appendChild(it);
+          if(x.type==="withdraw")wB.appendChild(it);
+        }
+        if(x.status==="pending"){
+          var ai=document.createElement("div");ai.className="row";
+          ai.textContent=x.email+" | "+x.type.toUpperCase()+" "+x.amount+(x.note?" - "+x.note:"");
+          addImg(ai,x.screenshot);
+          addBtn(ai,"Approve","sm",function(){actReq(id,"approved")});
+          addBtn(ai,"Reject","red sm",function(){actReq(id,"rejected")});
+          aB.appendChild(ai);
+        }
+      });
+    });
+  });
+}catch(e){showA("Error: "+e.message)}
+</script>
+</body>
+  </html>
+  
